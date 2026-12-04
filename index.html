@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kick Auto Live</title>
+  <style>
+    body {
+      background: #171717;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 35px 15px;
+    }
+    h1 { color: #53fc18; }
+    button {
+      background: #53fc18;
+      color: black;
+      border: 0;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #resultado { margin-top: 25px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Kick Auto Live</h1>
+  <p>Monitorando o canal Brabox</p>
+  <button onclick="verificar()">Verificar transmissão</button>
+  <div id="resultado">Toque no botão para verificar.</div>
+
+  <script>
+    async function verificar() {
+      const resultado = document.getElementById("resultado");
+      resultado.textContent = "Verificando...";
+
+      try {
+        const resposta = await fetch(
+          "https://kick.com/api/v2/channels/brabox"
+        );
+        if (!resposta.ok) throw new Error("Falha na consulta");
+
+        const dados = await resposta.json();
+
+        if (dados.livestream) {
+          resultado.textContent = "🔴 BRABOX ESTÁ AO VIVO!";
+        } else {
+          resultado.textContent = "⚫ Brabox está offline.";
+        }
+      } catch (erro) {
+        resultado.textContent =
+          "Não foi possível consultar a live. Tente novamente.";
+      }
+    }
+  </script>
+</body>
+</html>
